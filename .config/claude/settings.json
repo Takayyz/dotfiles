@@ -119,5 +119,6 @@
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
-  "notificationChannel": "auto"
+  "notificationChannel": "auto",
+  "idleCompaction": false
 }
