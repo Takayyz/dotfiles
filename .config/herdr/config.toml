@@ -43,6 +43,9 @@ accent = "#89b8c2"
 # the workspace row and the branch row within a single entry).
 row_gap = 1
 
+[ui.sidebar.agents]
+rows = [["state_icon", "machine", "workspace", "tab", "pane"], ["agent"]]
+
 [ui.toast]
 # Desktop notifications when an agent goes blocked (needs input) or done.
 # Replaces the old Claude Code Stop/Notification hooks (osascript), which
