@@ -115,3 +115,9 @@ command = "${XDG_CONFIG_HOME:-$HOME/.config}/herdr/scripts/vpn-connect.sh"
 description = "Select and connect to a VPN in a popup window"
 width = "50%"
 height = "50%"
+
+[[keys.command]]
+key = "prefix+ctrl+s"
+type = "shell"
+command = "${XDG_CONFIG_HOME:-$HOME/.config}/herdr/scripts/google-calendar-tab.sh"
+description = "Open Google Calendar with terminal-browser in a new tab"
