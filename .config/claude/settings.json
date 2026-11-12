@@ -38,12 +38,6 @@
       "Bash(gh pr status *)",
       "Bash(gh pr checks *)"
     ],
-    "ask": [
-      "Bash(gh pr create *)",
-      "Bash(gh pr edit *)",
-      "Bash(git commit *)",
-      "Bash(git -C * commit *)"
-    ],
     "deny": [
       "Read(*.env*)",
       "Read(*.env)",
@@ -52,6 +46,12 @@
       "Read(*.env.production)",
       "Read(*.env.staging)",
       "Read(*.env.test)"
+    ],
+    "ask": [
+      "Bash(gh pr create *)",
+      "Bash(gh pr edit *)",
+      "Bash(git commit *)",
+      "Bash(git -C * commit *)"
     ],
     "defaultMode": "auto"
   },
@@ -114,11 +114,12 @@
   "tui": "default",
   "skipWorkflowUsageWarning": true,
   "theme": "dark-ansi",
+  "idleCompaction": false,
   "terminalProgressBarEnabled": true,
   "teammateMode": "in-process",
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
   "notificationChannel": "auto",
-  "idleCompaction": false
+  "advisorModel": "fable"
 }
