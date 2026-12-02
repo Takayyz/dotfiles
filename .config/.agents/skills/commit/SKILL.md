@@ -99,22 +99,23 @@ Use lowercase conventional commits format:
 # Stage specific files
 git add path/to/file1 path/to/file2
 
-# Create commit with HEREDOC for proper formatting
-git commit -m "$(cat <<'EOF'
-feat: add user authentication flow
-
-- implement JWT-based authentication with refresh token support
-- add login/logout API endpoints
-EOF
-)"
+# Pass the subject and the body as separate -m options
+git commit -m "feat: add user authentication flow" -m "- implement JWT-based authentication with refresh token support
+- add login/logout API endpoints"
 ```
+
+**Always pass the subject and the body as separate `-m` options.** Git inserts the blank line between them. Never build the whole message as one string (a HEREDOC, `-F`, or a single `-m`): a missing blank line merges the body into the subject.
 
 ### Step 6: Verify Success
 
 ```bash
 git status
 git log -1
+# Line 2 of the message must be empty; otherwise the body was merged into the subject
+git log -1 --format=%B | { read -r _; read -r l2; [ -z "$l2" ] || { echo "NG: line 2 is not empty"; exit 1; }; }
 ```
+
+If the check prints `NG`, tell the user and recreate the commit before pushing (`git reset --soft HEAD~1`, then commit again).
 
 ## Safety Rules
 
