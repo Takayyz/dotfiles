@@ -62,5 +62,11 @@ Docstrings are the exception to the no-comment default: write one for each funct
 ## Visual Communication
 Before visualizing structured information (branching/flow, dependencies, state transitions, ER, option comparisons) as ASCII or Mermaid, use the `diagram-conventions` skill.
 
+## Shell Commands
+The shell is zsh, which does not word-split unquoted variables: `P="--profile foo"; aws ... $P` passes `--profile foo` as a single argument and fails. To reuse multiple arguments:
+- Prefer an environment variable the tool reads (e.g. `AWS_PROFILE=foo`), or
+- Use an array: `opts=(--profile foo); aws ... "${opts[@]}"`, or
+- Write the arguments inline.
+
 ## After Completing a Task
 - Based on the changes made, update README.md and AGENTS.md to document the new features and their usage.
