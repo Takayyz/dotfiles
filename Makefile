@@ -10,7 +10,6 @@ all: ## Execute all setup commands
 	@make link
 	@make defaults
 	@make brew
-	@make volta
 	@make zsh
 	@make gh
 	@echo Congrats!! You are all set!
@@ -30,10 +29,6 @@ defaults: ## Set macOS system preferences
 .PHONY := brew
 brew: ## Install macOS applications
 	@.config/brew.sh
-
-.PHONY := volta
-volta: ## Install Node.js toolchain via Volta
-	@.config/volta.sh
 
 .PHONY := zsh
 zsh: ## Setup vim

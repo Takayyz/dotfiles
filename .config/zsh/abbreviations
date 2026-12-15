@@ -32,7 +32,7 @@ abbr hist='history -i'
 # Docker関連
 abbr dkc='docker compose'
 
-# Volta関連
-abbr vla='volta list all'
+# fnm関連
+abbr fnl='fnm list'
 
 abbr -S -qq vpn='vpnutil'

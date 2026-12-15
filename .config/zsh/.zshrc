@@ -202,3 +202,13 @@ add-zsh-hook preexec _osc133_preexec
 # direnv
 #-----------------------------------------
 eval "$(direnv hook zsh)"
+
+#-----------------------------------------
+# fnm
+#-----------------------------------------
+# .zprofile の brew shellenv より後に PATH へ入れる必要があるため .zshenv ではなくここで読む
+eval "$(fnm env --use-on-cd --version-file-strategy=recursive --shell zsh)"
+# fnm default が system (Homebrew の node) だと、zsh が node を /opt/homebrew/bin にハッシュしたままになり
+# cd で fnm が切り替えても反映されないため、fnm のフックの後で rehash する
+_fnm_rehash() { rehash }
+add-zsh-hook chpwd _fnm_rehash

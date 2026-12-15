@@ -22,24 +22,26 @@ git clone https://github.com/Takayyz/dotfiles.git && cd dotfiles && make all
 git clone git@github.com:Takayyz/dotfiles.git && cd dotfiles && make all
 ```
 
-## Volta (.Voltafile)
+## Node.js (Homebrew + fnm)
 
-Node.js のランタイム・パッケージマネージャー・グローバルパッケージを Brewfile と同様の形式で宣言的に管理します。
+流行り廃りの影響を受けにくいよう、Node.js 周りは役割ごとに分けて管理する。
+
+| 役割                                                   | 担当                                            |
+| ------------------------------------------------------ | ----------------------------------------------- |
+| CLI (`ni`, `pnpm`, `gws`, `playwright-cli` など)       | Homebrew (`.config/.Brewfile`)                  |
+| Homebrew の CLI が動く Node / プロジェクト外の Node    | Homebrew の `node`                              |
+| プロジェクトごとの Node バージョン                     | fnm (`.node-version` / `.nvmrc` を読んで自動切替) |
+
+fnm は `.zshrc` で `fnm env --use-on-cd` を読み込んでいるので、`.node-version` があるディレクトリに `cd` すると自動で切り替わる。
+`.zprofile` の `brew shellenv` より後に PATH へ入れる必要があるため、`.zshenv` ではなく `.zshrc` で初期化している。
 
 ```sh
-# 個別実行
-make volta
-
-# .Voltafile にパッケージを追加した後に再実行すれば差分インストールされます
+# プロジェクトで指定されたバージョンを入れる
+fnm install          # .node-version を読む
+fnm list             # 入っているバージョン一覧 (abbr: fnl)
 ```
 
-`.config/.Voltafile` の記法:
-
-```
-runtime "node" "24.11.1"       # バージョン固定
-manager "pnpm" "10.21.0"       # バージョン固定
-package "@anthropic-ai/claude-code"  # 最新バージョン
-```
+npm 製の CLI は極力 Homebrew の formula で入れる。formula が無いものだけ Homebrew の node で `npm i -g` する。
 
 ## npm (~/.npmrc)
 
@@ -622,7 +624,7 @@ archify は更新の**お知らせ表示のためだけ**に固定 URL へ GET �
 1. **`gws` CLI** — 優先。スクリプト自身が予定まで取得する
 2. **Google カレンダー MCP コネクタ** — フォールバック。`gws` が未導入 or 未認証のとき
 
-**現状 `gws` は未インストール**なので、実際に走るのは常に 2 の経路。
+`gws` は Homebrew の `googleworkspace-cli` で入れる (同名の `gws` formula は別ツールなので注意)。未認証の間は 2 の経路になる。
 
 シェルスクリプトから MCP ツールは呼べないため、フォールバック時にスクリプトができるのは
 **日付レンジの解決まで**で、実際の取得はモデル側が `list_events` を叩いて行う。分岐の指示は
