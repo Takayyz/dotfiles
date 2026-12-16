@@ -58,4 +58,8 @@ ln -snfv "${SCRIPT_DIR}/herdr/config.toml" "${DOTCONF_DIR}/herdr"
 ln -snfv "${SCRIPT_DIR}/herdr/agent-detection" "${DOTCONF_DIR}/herdr"
 ln -snfv "${SCRIPT_DIR}/herdr/scripts" "${DOTCONF_DIR}/herdr"
 
+# claude (~/.claude also holds sessions/caches, so only link mods)
+mkdir -p "${HOME}/.claude"
+ln -snfv "${SCRIPT_DIR}/claude/mods" "${HOME}/.claude"
+
 echo "${GREEN}INFO: Done${ESC_END}"

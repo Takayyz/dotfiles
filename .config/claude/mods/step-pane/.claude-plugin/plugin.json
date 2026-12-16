@@ -1,0 +1,6 @@
+{
+  "name": "step-pane",
+  "version": "0.1.0",
+  "description": "作業全体のステップと現在のステップを右側のパネルに表示する",
+  "types": "./types/index.d.ts"
+}

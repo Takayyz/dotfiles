@@ -14,5 +14,8 @@
 # .config/yazi/package.toml; restore them with `ya pkg install`.
 .config/yazi/plugins/
 
+# Claude Code lays each mod's API typings here every time it loads the mod.
+.config/claude/mods/*/.claude-plugin/types/
+
 # Personal, machine-local task list.
 /TODO.md
