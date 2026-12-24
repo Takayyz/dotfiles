@@ -48,10 +48,10 @@
     "reason": "Reading .env files via Bash. These files may contain secrets. Are you sure?"
   },
   {
-    "name": "sed_usage",
-    "pattern": "\\bsed\\b",
+    "name": "sed_in_place",
+    "pattern": "\\bg?sed\\b([^|;&'\"]|'[^']*'|\"[^\"]*\")*\\s(-[a-zA-Z]*[iI]|--in-place)",
     "decision": "deny",
-    "reason": "Use the Edit tool instead of sed for file modifications."
+    "reason": "Use the Edit tool instead of sed -i for file modifications."
   },
   {
     "name": "awk_usage",
