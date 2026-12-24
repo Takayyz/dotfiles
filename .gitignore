@@ -10,6 +10,11 @@
 # It points at a versioned Caskroom path, so it is machine- and version-local.
 .config/.agents/skills/terminal-browser
 
+# Claude Code syncs account skills here (~/.claude/skills -> here) and moves
+# replaced or removed ones to .trash. Both are machine-local.
+.config/.agents/skills/synced/
+.config/.agents/skills/.trash/
+
 # `ya pkg` deploys plugins here from the revisions pinned in
 # .config/yazi/package.toml; restore them with `ya pkg install`.
 .config/yazi/plugins/
