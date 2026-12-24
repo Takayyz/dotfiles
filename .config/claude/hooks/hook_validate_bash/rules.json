@@ -54,9 +54,9 @@
     "reason": "Use the Edit tool instead of sed -i for file modifications."
   },
   {
-    "name": "awk_usage",
-    "pattern": "\\bawk\\b",
+    "name": "awk_in_place",
+    "pattern": "\\bg?awk\\b([^|;&'\"]|'[^']*'|\"[^\"]*\")*\\s(-i\\s*|--include[= ])['\"]?inplace\\b",
     "decision": "deny",
-    "reason": "Use the Grep tool or other dedicated tools instead of awk."
+    "reason": "Use the Edit tool instead of awk -i inplace for file modifications."
   }
 ]
