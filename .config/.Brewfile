@@ -9,6 +9,7 @@ tap "homebrew/core"
 tap "leoafarias/fvm", trusted: { formula: ["fvm"] }
 tap "nikitabobko/tap", trusted: { cask: ["aerospace"] }
 tap "oven-sh/bun", trusted: { formula: ["bun"] }
+tap "phibrowser/tap", trusted: { formula: ["phi-cli"], cask: ["phi"] }
 tap "timac/vpnstatus", trusted: { formula: ["vpnutil"], cask: ["vpnstatus"] }
 
 # ====================
@@ -46,6 +47,7 @@ brew "ni"
 brew "nkf"
 brew "node"
 brew "nvim"
+brew "phi-cli"
 brew "php@8.2"
 brew "playwright-cli"
 brew "pnpm"
@@ -92,6 +94,7 @@ cask "ngrok"
 cask "obsidian"
 cask "orbstack"
 cask "omnigraffle"
+cask "phi"
 cask "postman"
 cask "raycast"
 cask "slack"
