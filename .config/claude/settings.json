@@ -21,7 +21,6 @@
       "Bash(pnpm run lint)",
       "Bash(pnpm run test)",
       "WebSearch",
-      "mcp__sequential-thinking",
       "mcp__context7",
       "mcp__deepwiki",
       "mcp__plugin_claude-mem_mcp-search",
