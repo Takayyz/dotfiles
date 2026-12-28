@@ -125,6 +125,5 @@
   "inputNeededNotifEnabled": true,
   "agentPushNotifEnabled": true,
   "voiceEnabled": true,
-  "notificationChannel": "auto",
-  "advisorModel": "fable"
+  "notificationChannel": "auto"
 }
